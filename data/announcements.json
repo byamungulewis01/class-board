@@ -2,5 +2,8 @@
   { "id": 1, "title": "Welcome to DevOps class", "body": "Today we learn how to ship code automatically." },
   { "id": 2, "title": "Assignment One", "body": "Fork this repo and change an announcement." },
   { "id": 3, "title": "Quiz on Friday", "body": "Topics: CI/CD, secrets, SSH, pipelines." },
-  { "id": 4, "title": "Assignment Two", "body": "Add a new announcement to the list." }
+  { "id": 4, "title": "Assignment Two", "body": "Add a new announcement to the list." },
+  { "id": 5, "title": "Assignment Three", "body": "Add a new announcement to the list." },
+  { "id": 6, "title": "Assignment Four", "body": "Add a new announcement to the list." },
+  { "id": 7, "title": "Assignment Five", "body": "Add a new announcement to the list." }
 ]
