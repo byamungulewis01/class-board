@@ -1,0 +1,51 @@
+name: Deploy to Shared Host
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm test            # pipeline stops here if tests fail
+      - run: npm run build:static
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+
+      # ------------------------------------------------------------
+      # Upload method: keep ONE option active, comment out the other.
+      # ------------------------------------------------------------
+
+      # ===== OPTION A: FTP (active) =====
+      - name: Upload via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}        # 194.164.74.233 (no ftp://)
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./out/
+          server-dir: ${{ secrets.FTP_REMOTE_DIR }}   # /public_html/
+
+      # ===== OPTION B: SSH / rsync (commented out) =====
+      # To use it: comment out Option A above, then uncomment this block.
+      # - name: Upload via SSH (rsync)
+      #   uses: burnett01/rsync-deployments@7.0.1
+      #   with:
+      #     switches: -avz --delete
+      #     path: out/
+      #     remote_host: ${{ secrets.SSH_HOST }}
+      #     remote_port: ${{ secrets.SSH_PORT }}
+      #     remote_user: ${{ secrets.SSH_USER }}
+      #     remote_key: ${{ secrets.SSH_KEY }}
+      #     remote_path: ${{ secrets.SSH_REMOTE_DIR }}

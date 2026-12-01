@@ -3,6 +3,7 @@ import announcements from "../data/announcements.json";
 export default function Home() {
   return (
     <main>
+      <small>Deploy using CI/CD</small>
       <h1>Class Board</h1>
       <h4>Btech Class Practical Excesises</h4>
       <p className="sub">DevOps demo: same code, two ways to deploy.</p>
